@@ -106,8 +106,6 @@ if [ -z "${selected_tag}" ] || [ -z "${selected_asset}" ] || [ -z "${downloaded_
   exit 1
 fi
 
-chmod +x "${downloaded_file}"
-
 if [ -n "${CHECKSUM}" ]; then
   if ! actual_checksum="$(calc_sha256 "${downloaded_file}")"; then
     echo "No checksum tool available (shasum or sha256sum)."
@@ -121,39 +119,43 @@ if [ -n "${CHECKSUM}" ]; then
   echo "Checksum verified from provided checksum parameter."
 else
   checksums_url="https://github.com/${REPO}/releases/download/${selected_tag}/${BIN_NAME}_${selected_tag}_checksums.txt"
-fi
 
-if [ -z "${CHECKSUM}" ] && curl -fsSL "${checksums_url}" -o "${tmp_dir}/checksums.txt"; then
-  expected_checksum="$(awk -v target="${selected_asset}" '{
-    name = $2
-    sub(/^\*/, "", name)
-    if (name == target) {
-      print $1
-      exit
-    }
-  }' "${tmp_dir}/checksums.txt")"
+  if curl -fsSL "${checksums_url}" -o "${tmp_dir}/checksums.txt"; then
+    expected_checksum="$(awk -v target="${selected_asset}" '{
+      name = $2
+      sub(/^\*/, "", name)
+      if (name == target) {
+        print $1
+        exit
+      }
+    }' "${tmp_dir}/checksums.txt")"
 
-  if [ -n "${expected_checksum}" ]; then
-    if ! actual_checksum="$(calc_sha256 "${downloaded_file}")"; then
-      echo "No checksum tool available (shasum or sha256sum)."
+    if [ -n "${expected_checksum}" ]; then
+      if ! actual_checksum="$(calc_sha256 "${downloaded_file}")"; then
+        echo "No checksum tool available (shasum or sha256sum)."
+        exit 1
+      fi
+      if [ "${actual_checksum}" != "${expected_checksum}" ]; then
+        echo "Checksum verification failed for ${selected_asset}."
+        exit 1
+      fi
+      echo "Checksum verified from release checksums."
+    else
+      echo "Asset checksum not found in release checksums for ${selected_asset}."
       exit 1
     fi
-    if [ "${actual_checksum}" != "${expected_checksum}" ]; then
-      echo "Checksum verification failed for ${selected_asset}."
-      exit 1
-    fi
-    echo "Checksum verified from release checksums."
   else
-    echo "Asset checksum not found in release checksums for ${selected_asset}."
+    echo "Release checksums not available for ${selected_tag}."
     exit 1
   fi
-else
-  echo "Release checksums not available for ${selected_tag}."
-  exit 1
 fi
+
+# Only mark the binary executable after its checksum has been verified.
+chmod +x "${downloaded_file}"
 
 if ! mkdir -p "${INSTALL_PATH}" 2>/dev/null; then
   if command -v sudo >/dev/null 2>&1; then
+    echo "WARNING: ${INSTALL_PATH} is not writable; escalating with sudo to create it. Set install_path to a writable directory to avoid sudo." >&2
     sudo mkdir -p "${INSTALL_PATH}"
   else
     echo "Cannot create ${INSTALL_PATH}; set install_path to a writable directory."
@@ -164,6 +166,7 @@ fi
 if [ -w "${INSTALL_PATH}" ]; then
   install -m 755 "${downloaded_file}" "${INSTALL_PATH}/${BIN_NAME}"
 elif command -v sudo >/dev/null 2>&1; then
+  echo "WARNING: ${INSTALL_PATH} is not writable; escalating with sudo to install ${BIN_NAME}. Set install_path to a writable directory to avoid sudo." >&2
   sudo install -m 755 "${downloaded_file}" "${INSTALL_PATH}/${BIN_NAME}"
 else
   echo "Cannot write to ${INSTALL_PATH}; set install_path to a writable directory."
