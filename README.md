@@ -13,7 +13,7 @@ authentication, and automate iOS/TestFlight release workflows in CircleCI.
 
 This repository has a GitHub source release, but it is not published as a
 CircleCI Registry orb yet. Treat the registry name `rudrankriyam/asc` and every
-`rudrankriyam/asc@v1.0.0` snippet below as pending Registry publication, not an
+`rudrankriyam/asc@1.0.1` snippet below as pending Registry publication, not an
 install path that works today.
 
 ## Why use this orb
@@ -32,7 +32,7 @@ Until then, use the source files for local validation only.
 version: 2.1
 
 orbs:
-  asc: rudrankriyam/asc@v1.0.0
+  asc: rudrankriyam/asc@1.0.1
 
 jobs:
   appstore-check:
@@ -89,7 +89,7 @@ circleci orb validate orb.yml
 
 ## Publishing
 
-- GitHub source release: `v1.0.0`
+- GitHub source release: `v1.0.1`
 - CircleCI Registry publication is still pending
 - Dev orb publishes from non-`main` branches
 - Production publishes only on semver tags (`vX.Y.Z`)
