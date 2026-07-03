@@ -1,8 +1,8 @@
-description: "Pending registry example: install and run asc on a macOS executor."
+description: "Pending registry example: install and execute asc on a macOS executor."
 usage:
   version: 2.1
   orbs:
-    asc: rudrankriyam/asc@x.y.z
+    asc: rudrankriyam/asc@v1.0.0
   jobs:
     macos-install-and-check:
       macos:
@@ -11,7 +11,7 @@ usage:
         - asc/install:
             version: latest
             install_path: /usr/local/bin
-        - asc/run:
+        - asc/exec:
             command: asc --version
   workflows:
     main:

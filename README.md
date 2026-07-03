@@ -1,20 +1,20 @@
 # asc CircleCI Orb
 
 [![CircleCI Build Status](https://circleci.com/gh/rudrankriyam/asc-orb.svg?style=shield)](https://circleci.com/gh/rudrankriyam/asc-orb)
-[![Status](https://img.shields.io/badge/status-source--only%20preview-yellow.svg)](#publication-status)
+[![Status](https://img.shields.io/badge/status-GitHub%20release%20available-brightgreen.svg)](#publication-status)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Source-only preview CircleCI orb for `asc` (App Store Connect CLI).
+GitHub-released source preview CircleCI orb for `asc` (App Store Connect CLI).
 
 Use this orb to install `asc`, configure secure App Store Connect API
 authentication, and automate iOS/TestFlight release workflows in CircleCI.
 
 ## Publication status
 
-This repository is not published as a CircleCI Registry orb yet, and it has no
-release tags. Treat the registry name `rudrankriyam/asc` and every
-`rudrankriyam/asc@x.y.z` snippet below as pending publication, not an install
-path that works today.
+This repository has a GitHub source release, but it is not published as a
+CircleCI Registry orb yet. Treat the registry name `rudrankriyam/asc` and every
+`rudrankriyam/asc@v1.0.0` snippet below as pending Registry publication, not an
+install path that works today.
 
 ## Why use this orb
 
@@ -32,7 +32,7 @@ Until then, use the source files for local validation only.
 version: 2.1
 
 orbs:
-  asc: rudrankriyam/asc@x.y.z
+  asc: rudrankriyam/asc@v1.0.0
 
 jobs:
   appstore-check:
@@ -41,7 +41,7 @@ jobs:
     steps:
       - asc/install:
           version: latest
-      - asc/run:
+      - asc/exec:
           command: asc --help
 
 workflows:
@@ -54,7 +54,7 @@ workflows:
 
 - `install`: Install `asc` from GitHub release assets
 - `setup-auth`: Export `asc` authentication environment variables
-- `run`: Execute a provided `asc` command string
+- `exec`: Execute a provided `asc` command string
 - `smoke` job: Install `asc` and run no-side-effect smoke checks
 
 ## Security model
@@ -65,11 +65,11 @@ workflows:
 
 ## Usage examples
 
-These examples are kept as publication fixtures for a future Registry release.
-They are not proof that a versioned orb exists today.
+These examples are kept as publication fixtures for a future CircleCI Registry
+release. They are not proof that a Registry orb exists today.
 
 - [Install only](./src/examples/install.yml)
-- [Setup auth + run command](./src/examples/setup-and-run.yml)
+- [Setup auth + execute command](./src/examples/setup-and-run.yml)
 - [End-to-end smoke workflow](./src/examples/end-to-end.yml)
 - [macOS executor example](./src/examples/macos-install.yml)
 
@@ -83,13 +83,14 @@ They are not proof that a versioned orb exists today.
 Prerequisite: CircleCI CLI
 
 ```bash
-circleci config pack src > orb.yml
+circleci orb pack src > orb.yml
 circleci orb validate orb.yml
 ```
 
 ## Publishing
 
-- Registry publication is still pending
+- GitHub source release: `v1.0.0`
+- CircleCI Registry publication is still pending
 - Dev orb publishes from non-`main` branches
 - Production publishes only on semver tags (`vX.Y.Z`)
 - CircleCI context `circleci-orb-publishing` must provide publishing token

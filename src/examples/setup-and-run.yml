@@ -1,8 +1,8 @@
-description: "Pending registry example: configure auth env vars and run a read-only asc command."
+description: "Pending registry example: configure auth env vars and execute a read-only asc command."
 usage:
   version: 2.1
   orbs:
-    asc: rudrankriyam/asc@x.y.z
+    asc: rudrankriyam/asc@v1.0.0
   jobs:
     auth-and-run:
       docker:
@@ -14,7 +14,7 @@ usage:
             key_id: ASC_KEY_ID
             issuer_id: ASC_ISSUER_ID
             private_key_b64: ASC_PRIVATE_KEY_B64
-        - asc/run:
+        - asc/exec:
             command: asc apps list --output json
   workflows:
     main:

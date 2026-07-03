@@ -134,20 +134,22 @@ if [ -z "${CHECKSUM}" ] && curl -fsSL "${checksums_url}" -o "${tmp_dir}/checksum
   }' "${tmp_dir}/checksums.txt")"
 
   if [ -n "${expected_checksum}" ]; then
-    if actual_checksum="$(calc_sha256 "${downloaded_file}")"; then
-      if [ "${actual_checksum}" != "${expected_checksum}" ]; then
-        echo "Checksum verification failed for ${selected_asset}."
-        exit 1
-      fi
-      echo "Checksum verified from release checksums."
-    else
-      echo "No checksum tool available; skipping checksum verification."
+    if ! actual_checksum="$(calc_sha256 "${downloaded_file}")"; then
+      echo "No checksum tool available (shasum or sha256sum)."
+      exit 1
     fi
+    if [ "${actual_checksum}" != "${expected_checksum}" ]; then
+      echo "Checksum verification failed for ${selected_asset}."
+      exit 1
+    fi
+    echo "Checksum verified from release checksums."
   else
-    echo "Asset checksum not found in release checksums; skipping checksum verification."
+    echo "Asset checksum not found in release checksums for ${selected_asset}."
+    exit 1
   fi
 else
-  echo "Release checksums not available; skipping checksum verification."
+  echo "Release checksums not available for ${selected_tag}."
+  exit 1
 fi
 
 if ! mkdir -p "${INSTALL_PATH}" 2>/dev/null; then
