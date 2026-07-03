@@ -1,7 +1,7 @@
 version: 2.1
 
 description: |
-  Official CircleCI orb for asc (App Store Connect CLI).
+  Source-only preview CircleCI orb for asc (App Store Connect CLI).
   Install asc, configure secure App Store Connect API auth, and automate iOS/TestFlight CI/CD workflows.
   Supports Linux and macOS executors.
 

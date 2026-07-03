@@ -1,4 +1,4 @@
-description: Install asc and print version information.
+description: "Pending registry example: install asc and print version information."
 usage:
   version: 2.1
   orbs:

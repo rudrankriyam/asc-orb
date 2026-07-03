@@ -1,14 +1,20 @@
 # asc CircleCI Orb
 
 [![CircleCI Build Status](https://circleci.com/gh/rudrankriyam/asc-orb.svg?style=shield)](https://circleci.com/gh/rudrankriyam/asc-orb)
-[![CircleCI Orb Version](https://badges.circleci.com/orbs/rudrankriyam/asc.svg)](https://circleci.com/developer/orbs/orb/rudrankriyam/asc)
+[![Status](https://img.shields.io/badge/status-source--only%20preview-yellow.svg)](#publication-status)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-Official CircleCI Orb for `asc` (App Store Connect CLI), published as
-`rudrankriyam/asc`.
+Source-only preview CircleCI orb for `asc` (App Store Connect CLI).
 
 Use this orb to install `asc`, configure secure App Store Connect API
 authentication, and automate iOS/TestFlight release workflows in CircleCI.
+
+## Publication status
+
+This repository is not published as a CircleCI Registry orb yet, and it has no
+release tags. Treat the registry name `rudrankriyam/asc` and every
+`rudrankriyam/asc@x.y.z` snippet below as pending publication, not an install
+path that works today.
 
 ## Why use this orb
 
@@ -17,7 +23,10 @@ authentication, and automate iOS/TestFlight release workflows in CircleCI.
 - Reusable commands for App Store Connect automation in CI/CD
 - Works in Linux and macOS CircleCI executors
 
-## Quick start
+## Pending registry example
+
+The example below is the intended shape after the orb is published and tagged.
+Until then, use the source files for local validation only.
 
 ```yaml
 version: 2.1
@@ -56,6 +65,9 @@ workflows:
 
 ## Usage examples
 
+These examples are kept as publication fixtures for a future Registry release.
+They are not proof that a versioned orb exists today.
+
 - [Install only](./src/examples/install.yml)
 - [Setup auth + run command](./src/examples/setup-and-run.yml)
 - [End-to-end smoke workflow](./src/examples/end-to-end.yml)
@@ -63,7 +75,6 @@ workflows:
 
 ## Resources
 
-- Orb Registry: https://circleci.com/developer/orbs/orb/rudrankriyam/asc
 - CircleCI orb docs: https://circleci.com/docs/orbs/author/orb-concepts
 - asc CLI: https://github.com/rudrankriyam/App-Store-Connect-CLI
 
@@ -78,6 +89,7 @@ circleci orb validate orb.yml
 
 ## Publishing
 
+- Registry publication is still pending
 - Dev orb publishes from non-`main` branches
 - Production publishes only on semver tags (`vX.Y.Z`)
 - CircleCI context `circleci-orb-publishing` must provide publishing token

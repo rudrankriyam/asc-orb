@@ -1,4 +1,4 @@
-description: Use the built-in smoke job in a workflow.
+description: "Pending registry example: use the built-in smoke job in a workflow."
 usage:
   version: 2.1
   orbs:
