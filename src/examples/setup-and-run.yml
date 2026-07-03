@@ -1,4 +1,4 @@
-description: Configure auth env vars and run a read-only asc command.
+description: "Pending registry example: configure auth env vars and run a read-only asc command."
 usage:
   version: 2.1
   orbs:
