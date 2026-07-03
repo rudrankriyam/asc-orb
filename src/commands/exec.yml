@@ -1,5 +1,5 @@
 description: |
-  Run a provided asc command string.
+  Execute a provided asc command string.
 parameters:
   command:
     type: string
@@ -15,7 +15,7 @@ parameters:
 
 steps:
   - run:
-      name: Run asc command
+      name: Execute asc command
       working_directory: << parameters.working_directory >>
       command: << parameters.command >>
       when: << parameters.when >>
