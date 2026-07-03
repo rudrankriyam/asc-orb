@@ -2,7 +2,7 @@ description: "Pending registry example: install asc and print version informatio
 usage:
   version: 2.1
   orbs:
-    asc: rudrankriyam/asc@v1.0.0
+    asc: rudrankriyam/asc@1.0.1
   jobs:
     install-and-check:
       docker:

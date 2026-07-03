@@ -2,7 +2,7 @@ description: "Pending registry example: configure auth env vars and execute a re
 usage:
   version: 2.1
   orbs:
-    asc: rudrankriyam/asc@v1.0.0
+    asc: rudrankriyam/asc@1.0.1
   jobs:
     auth-and-run:
       docker:

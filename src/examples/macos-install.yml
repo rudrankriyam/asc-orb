@@ -2,7 +2,7 @@ description: "Pending registry example: install and execute asc on a macOS execu
 usage:
   version: 2.1
   orbs:
-    asc: rudrankriyam/asc@v1.0.0
+    asc: rudrankriyam/asc@1.0.1
   jobs:
     macos-install-and-check:
       macos:

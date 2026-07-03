@@ -2,7 +2,7 @@ description: "Pending registry example: use the built-in smoke job in a workflow
 usage:
   version: 2.1
   orbs:
-    asc: rudrankriyam/asc@v1.0.0
+    asc: rudrankriyam/asc@1.0.1
   workflows:
     validate-asc:
       jobs:
